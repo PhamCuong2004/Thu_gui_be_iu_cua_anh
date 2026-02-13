@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi bé Liễu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fce4ec;
+            --env-color: #ff85a1;
+            --env-dark: #ff4d6d;
+            --letter-bg: #fffcf4;
+        }
+
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- ĐĨA NHẠC XOAY --- */
+        .music-container {
+            position: fixed; top: 20px; right: 20px;
+            z-index: 2000; display: flex; align-items: center;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 15px; border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .disc {
+            width: 40px; height: 40px;
+            background: url('https://cdn-icons-png.flaticon.com/512/262/262456.png') no-repeat center;
+            background-size: cover; border-radius: 50%;
+            border: 2px solid #fff;
+            animation: rotateDisc 3s linear infinite;
+            animation-play-state: paused;
+        }
+        @keyframes rotateDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* --- PHONG THƯ --- */
+        .envelope-wrapper {
+            position: relative; width: 300px; height: 200px;
+            z-index: 100; cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative; width: 100%; height: 100%;
+            background: var(--env-color); border-radius: 0 0 10px 10px;
+            z-index: 10;
+        }
+
+        .lid {
+            position: absolute; top: 0; left: 0;
+            border-top: 110px solid var(--env-dark);
+            border-left: 150px solid transparent; border-right: 150px solid transparent;
+            transform-origin: top; transition: transform 2s ease-in-out;
+            z-index: 40;
+        }
+
+        .front {
+            position: absolute; bottom: 0; left: 0;
+            border-bottom: 100px solid var(--env-color);
+            border-left: 150px solid var(--env-dark); border-right: 150px solid var(--env-dark);
+            border-radius: 0 0 10px 10px; z-index: 30;
+        }
+
+        .heart-seal {
+            position: absolute; top: 100px; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 50; font-size: 40px;
+        }
+
+        /* --- TỜ THƯ (LETTER) --- */
+        .letter {
+            position: absolute; 
+            bottom: 5px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 90%; height: 90%;
+            background: var(--letter-bg);
+            z-index: 20; padding: 20px; box-sizing: border-box;
+            border-radius: 5px; text-align: center;
+            opacity: 0; visibility: hidden;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s, visibility 0.8s;
+            overflow-y: auto;
+            transform-origin: bottom center;
+        }
+
+        .couple-img {
+            width: 100%; max-width: 220px;
+            height: auto; border: 5px solid #fff;
+            border-radius: 10px; margin: 10px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .letter h2 { font-family: 'Dancing Script', cursive; color: var(--env-dark); font-size: 1.8rem; margin: 0; }
+        .letter p { font-size: 1rem; line-height: 1.6; color: #444; }
+
+        /* --- TRẠNG THÁI MỞ --- */
+        .envelope-wrapper.open { z-index: 1500; }
+        .envelope-wrapper.open .lid { transform: rotateX(180deg); z-index: 5; }
+        .envelope-wrapper.open .heart-seal { opacity: 0; visibility: hidden; }
+        
+        .envelope-wrapper.open .letter {
+            position: fixed; 
+            top: 50%; 
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 85vw; max-width: 450px;
+            height: auto; min-height: 520px; max-height: 85vh;
+            z-index: 1600; padding: 30px; opacity: 1; visibility: visible;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25); border: 8px solid white;
+            transition-delay: 0.2s;
+        }
+
+        .close-btn {
+            margin-top: 20px; padding: 10px 30px;
+            background: var(--env-dark); color: white;
+            border: none; border-radius: 30px; cursor: pointer;
+            font-weight: bold; font-family: 'Quicksand', sans-serif;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(8px);
+            z-index: 1000; opacity: 0; visibility: hidden; transition: 1s;
+        }
+        .envelope-wrapper.open + .overlay { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body>
+
+    <audio id="loveMusic" loop>
+        <source src="nhac.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-container">
+        <div class="disc" id="disc"></div>
+        <span style="margin-left: 10px; font-size: 11px; color: #ff4d6d; font-weight: bold;">Ánh nắng của anh... ♫</span>
+    </div>
+
+    <div class="envelope-wrapper" id="mainContainer">
+        <div class="envelope">
+            <div class="lid"></div>
+            <div class="front"></div>
+            <div class="heart-seal">❤️</div>
+            <div class="letter" id="letter">
+                <h2>Gửi bé iu của anh, Liễu❤️</h2>
+                <img src="anh_cua_lieu.jpg" alt="Bé Liễu" class="couple-img">
+                <p>Bé iu ơi, Valentine này anh không biết nói gì hơn ngoài việc cảm ơn em đã đến bên anh...</p>
+                <p>Mỗi ngày có sự xuất hiện của bé iu đều là những ngày hạnh phúc nhất đời anh 😘.</p>
+                <p style="color: #ff4d6d; font-style: italic; font-weight: bold;">"Anh yêu em, My Princess! 💕"</p>
+                <button class="close-btn" id="closeBtn">Đóng lại nha</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="bgOverlay"></div>
+
+    <script>
+        const container = document.getElementById('mainContainer');
+        const closeBtn = document.getElementById('closeBtn');
+        const music = document.getElementById('loveMusic');
+        const disc = document.getElementById('disc');
+        const overlay = document.getElementById('bgOverlay');
+
+        // THAY ĐỔI: Hàm xử lý âm thanh mạnh mẽ hơn
+        function handlePlay() {
+            // Ép trình duyệt nhận diện tương tác để phát nhạc
+            music.play().then(() => {
+                disc.style.animationPlayState = 'running';
+            }).catch(error => {
+                console.log("Phát nhạc thất bại, thử lại khi tương tác tiếp theo:", error);
+            });
+        }
+
+        container.addEventListener('click', function() {
+            if (!container.classList.contains('open')) {
+                container.classList.add('open');
+                handlePlay();
+            }
+        });
+
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            container.classList.remove('open');
+            disc.style.animationPlayState = 'paused';
+            // Không tắt nhạc để bé Liễu nghe tiếp cho lãng mạn
+        });
+
+        overlay.addEventListener('click', () => {
+            container.classList.remove('open');
+            disc.style.animationPlayState = 'paused';
+        });
+    </script>
+</body>
+</html>
